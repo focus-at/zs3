@@ -167,7 +167,7 @@ export function zs3({ region = 'us-east-1', ...config }: ZS3Config): ZS3Client {
   const [,protocol = DEFAULT_PROTOCOL, host = ''] = endpoint?.match(/^(?:([^/:]+)?:\/\/)?([^/:]+)/) || [];
 
   const prepare = async (req: ZS3RequestOptions, options: ZS3Options & { expiresIn?: number } = {}, isPresigned = false) => {
-    const { method, body, maxKeys = 1000, prefix = '', bucket = config.bucket || '', key = '' } = req as ZS3RequestOptions & (ZS3PutOptions & ZS3GetOptions);
+    const { method = 'GET', body, maxKeys = 1000, prefix = '', bucket = config.bucket || '', key = '' } = req as ZS3RequestOptions & (ZS3PutOptions & ZS3GetOptions);
     const pathname = `/${bucket}${bucket && key ? '/' : ''}${key}` || '/';
     const requestUrl = new URL(pathname, `${protocol}://${host}`);
     const isoDate = new Date().toISOString().replace(RE_ISO_DATE, '');
